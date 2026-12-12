@@ -1,5 +1,18 @@
 # Portfolio — Youssef Rahioui
 
+## Portfolio website
+
+The repository now includes a complete static Dracula-themed website. It contains a responsive animated landing page, six interactive engineering case studies, technology and experience sections, and a searchable atlas of 104 public repository entries.
+
+**Run locally:** from the repository root, run `python3 -m http.server 8000` and open `http://localhost:8000`. No installation or build step is required.
+
+**Deploy with GitHub Pages:** open [Settings → Pages](https://github.com/YosaZiege/hyperdoc/settings/pages), select **Deploy from a branch**, choose **main** and **/ (root)**, and save. The expected site URL once published is `https://yosaziege.github.io/hyperdoc/`. Publication requires enabling Pages in repository settings.
+
+Website source: `index.html`, `assets/style.css`, `assets/app.js`, `assets/data.js`. The site uses a local snapshot rather than requesting GitHub API data from visitors. Update the snapshot when the portfolio changes. Animations respect the operating system's reduced-motion preference, and an additional motion toggle is provided.
+
+The original hyperdoc follows below.
+
+
 > Full-stack developer · Backend engineering · Developer tooling  
 > Final-year software engineering student, ENSET Mohammedia · Class of 2027  
 > Morocco · Seeking a PFE (end-of-studies internship)
