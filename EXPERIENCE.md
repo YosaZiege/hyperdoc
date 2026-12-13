@@ -18,6 +18,12 @@ The following roles are taken from my existing public GitHub profile. Dates, spe
 | Atos | Front-end Developer Intern |
 | Upwork | Freelance Developer |
 
+## Freelance work on Upwork
+
+[Public Upwork profile](https://www.upwork.com/freelancers/~01c9fdb651e1e79172)
+
+The publicly indexed profile describes web application development with Next.js and Go. An approximately September 2026 indexed snapshot showed 100% Job Success, a 5.0 overall rating (4 ratings), and 4 total jobs. These are historical profile figures, not a live count. Individual contract titles, descriptions and deliverables were not accessible in the retrieved public snapshot and are not reproduced or attributed to specific GitHub repositories.
+
 ## Technical capabilities and supporting work
 
 | Capability | Public evidence |
