@@ -16,6 +16,10 @@ The technology section now includes an interactive eight-domain network map, a t
 
 Additional frontend modules: `assets/tech.js` and `assets/tech.css`. No third-party runtime dependency is required.
 
+### Freelance showcase
+
+A dedicated freelance section links to the [public Upwork profile](https://www.upwork.com/freelancers/~01c9fdb651e1e79172) and displays historical profile metrics with a snapshot qualification. Individual client project entries should be added only when the published portfolio or work-history details are available and cleared for public sharing.
+
 The original hyperdoc follows below.
 
 
