@@ -2,7 +2,7 @@
 
 ## Portfolio website
 
-The repository now includes a complete static Dracula-themed website. It contains a responsive animated landing page, six interactive engineering case studies, technology and experience sections, and a searchable atlas of 104 public repository entries.
+The repository now includes a complete static Jester-themed website. It contains a responsive animated landing page, six interactive engineering case studies, technology and experience sections, and a searchable atlas of 104 public repository entries.
 
 **Run locally:** from the repository root, run `python3 -m http.server 8000` and open `http://localhost:8000`. No installation or build step is required.
 

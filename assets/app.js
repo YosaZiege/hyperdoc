@@ -7,7 +7,7 @@ const $$=s=>Array.from(document.querySelectorAll(s));
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const append=(parent,...children)=>{parent.append(...children);return parent};
 const link=(label,url,cls)=>{const a=el("a",cls,label);a.href=url;return a};
-const colors={pink:"#ff79c6",purple:"#bd93f9",cyan:"#8be9fd",green:"#50fa7b",orange:"#ffb86c",yellow:"#f1fa8c"};
+const colors={pink:"#ff8875",purple:"#bda5e5",cyan:"#83c5f3",green:"#8bd89b",orange:"#f5b16b",yellow:"#f2c230"};
 const motionQuery=matchMedia("(prefers-reduced-motion: reduce)");
 let userReduced=false;
 try{userReduced=localStorage.getItem("portfolio-motion")==="reduce"}catch{}
@@ -38,7 +38,7 @@ const words=["git status","go test ./...","docker compose up","keep learning"];l
 setInterval(()=>{if(reduced()||document.hidden)return;const node=$("#typewriter");const current=words[word];pos+=erase?-1:1;node.textContent=current.slice(0,Math.max(0,pos));if(pos<=0){word=(word+1)%words.length;erase=false}else if(pos>=current.length){erase=true}},150);
 const canvas=$("#constellation"),ctx=canvas.getContext("2d");let canvasFrame=0,points=[],w=0,h=0,last=0;
 function sizeCanvas(){if(!ctx)return;const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);points=Array.from({length:Math.min(58,Math.max(18,Math.floor(w*h/18000)))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.23,vy:(Math.random()-.5)*.23}))}
-function draw(now){canvasFrame=0;if(!ctx||reduced()||document.hidden)return;const dt=Math.min((now-last)/16.67||1,3);last=now;ctx.clearRect(0,0,w,h);for(let i=0;i<points.length;i++){const p=points[i];p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.fillStyle="#bd93f95c";ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);ctx.fill();for(let j=i+1;j<points.length;j++){const q=points[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<125){ctx.strokeStyle="rgba(189,147,249,"+(.12*(1-d/125))+")";ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}canvasFrame=requestAnimationFrame(draw)}
+function draw(now){canvasFrame=0;if(!ctx||reduced()||document.hidden)return;const dt=Math.min((now-last)/16.67||1,3);last=now;ctx.clearRect(0,0,w,h);for(let i=0;i<points.length;i++){const p=points[i];p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.fillStyle="#6f4fa35c";ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);ctx.fill();for(let j=i+1;j<points.length;j++){const q=points[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<125){ctx.strokeStyle="rgba(111,79,163,"+(.12*(1-d/125))+")";ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}canvasFrame=requestAnimationFrame(draw)}
 function startCanvas(){if(!ctx||reduced()||canvasFrame||document.hidden)return;sizeCanvas();last=performance.now();canvasFrame=requestAnimationFrame(draw)}
 function stopCanvas(){if(canvasFrame)cancelAnimationFrame(canvasFrame);canvasFrame=0;ctx?.clearRect(0,0,w,h)}
 addEventListener("resize",()=>{if(!reduced())sizeCanvas()});document.addEventListener("visibilitychange",()=>document.hidden?stopCanvas():startCanvas());
