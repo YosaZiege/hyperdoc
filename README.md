@@ -10,6 +10,12 @@ The repository now includes a complete static Dracula-themed website. It contain
 
 Website source: `index.html`, `assets/style.css`, `assets/app.js`, `assets/data.js`. The site uses a local snapshot rather than requesting GitHub API data from visitors. Update the snapshot when the portfolio changes. Animations respect the operating system's reduced-motion preference, and an additional motion toggle is provided.
 
+### Engineering ecosystem
+
+The technology section now includes an interactive eight-domain network map, a technology role explorer, a scrolling technology strip, animated cloud and security lab diagrams, and a conceptual delivery pipeline simulation. The expanded domains include Cloud & infrastructure and Security engineering, with links to documented AWS/Wazuh, Keycloak/OAuth/OIDC and Oracle Cloud coursework. Platform familiarity is distinguished from documented lab work; no certification, live security scan or production deployment is implied.
+
+Additional frontend modules: `assets/tech.js` and `assets/tech.css`. No third-party runtime dependency is required.
+
 The original hyperdoc follows below.
 
 
