@@ -24,6 +24,10 @@ The following roles are taken from my existing public GitHub profile. Dates, spe
 
 The publicly indexed profile describes web application development with Next.js and Go. An approximately September 2026 indexed snapshot showed 100% Job Success, a 5.0 overall rating (4 ratings), and 4 total jobs. These are historical profile figures, not a live count. Individual contract titles, descriptions and deliverables were not accessible in the retrieved public snapshot and are not reproduced or attributed to specific GitHub repositories.
 
+## Courses & badges
+
+- **DataCamp — Introduction to Power BI:** course badge earned, as reported by the portfolio owner. Introductory business intelligence and report-building. [Course information](https://www.datacamp.com/courses/introduction-to-power-bi). Individual badge URL and completion date have not been supplied; this is not a Microsoft certification.
+
 ## Technical capabilities and supporting work
 
 | Capability | Public evidence |
