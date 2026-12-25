@@ -8,19 +8,12 @@
 video,.film-cover{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:18px;background:#12131b;object-fit:contain}
 video[hidden],video:not([hidden]) + .film-cover,video:not([hidden]) + #hero-depth{display:none}
 video:not([hidden]){display:block}
-.application,.background-row,.films{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
+.application,.films{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
 .application{align-items:center;grid-template-columns:1.3fr 1fr}
 .documents{display:grid;gap:10px}
 .documents a{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-weight:650}
 .documents a:hover{border-color:var(--purple)}
 .documents span{color:var(--cyan);font:14px var(--mono)}
-.project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.project{border-top:3px solid var(--accent)}
-.project-info h3{font-size:23px;margin:10px 0 0}
-.project-info .kicker{color:var(--accent)}
-.project-info .project-links{margin-top:auto;padding-top:12px;flex-wrap:wrap}
-.background-row{margin-top:36px}
-.background-row .tags{margin-top:16px}
 .films{gap:26px}
 .film-cover{display:grid;align-content:center;justify-items:center;background:radial-gradient(ellipse at top right,#49395f,transparent 75%),var(--surface);font-size:clamp(22px,2.4vw,36px);font-weight:750;letter-spacing:-.04em}
 .film-cover span{font:700 26px var(--mono);color:var(--pink)}
@@ -29,12 +22,12 @@ video:not([hidden]){display:block}
 .films h3{margin-top:18px;font-size:23px}
 .contact-inner .actions{margin-top:24px}
 @media(max-width:950px){
-  .project-grid,.hero-layout{grid-template-columns:1fr}
+  .hero-layout{grid-template-columns:1fr}
   .hero-copy{max-width:620px}
   .intro-film{width:100%;max-width:650px;margin:auto}
 }
 @media(max-width:720px){
-  .application,.background-row,.films{grid-template-columns:1fr}
+  .application,.films{grid-template-columns:1fr}
   .hero{padding-block:38px}
   .documents a{padding:14px}
 }
@@ -44,3 +37,9 @@ video:not([hidden]){display:block}
   .hero-layout{gap:0}
   .intro-film video{margin-top:28px}
 }
+
+.map-preview{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:24px}
+.nav nav:not(.open) .mobile-contact{display:none}
+@media(min-width:951px) and (max-width:1150px){.nav nav{gap:12px}.nav{padding-inline:22px;gap:12px}}
+.hero h1 > span,.section h2 > span{font:inherit;letter-spacing:inherit}
+.show-card > a:has(.map-preview){width:100%}

@@ -22,28 +22,9 @@ function tags(values){const d=el("div","tags");values.forEach(t=>{const n=el("sp
 const dialog=$("#case-dialog");let previousFocus=null;
 function openCase(p,button){previousFocus=button;const content=$("#case-content");content.replaceChildren();const title=el("h2","",p.title);title.id="case-title";append(content,title,el("p","",p.description),tags(p.tags),flow(p));for(const [heading,body] of Object.entries(p.details)){if(!body)continue;append(content,el("h3","",heading),el("p","",body.replace(/\*\*/g,"")))}const actions=el("div","actions");append(actions,link("View source ↗","https://github.com/YosaZiege/"+p.repo,"button primary"),link("Full documentation ↗","https://github.com/YosaZiege/hyperdoc/blob/main/CASE-STUDIES.md#"+p.title.toLowerCase().replace(/ /g,"-"),"button outline"));content.append(actions);dialog.showModal();document.body.classList.add("modal-open");$("#close-case").focus()}
 $("#close-case").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});dialog.addEventListener("close",()=>{document.body.classList.remove("modal-open");previousFocus?.focus()});
-function renderProjects() {
-  const container = $("#projects");
-  const selected = new Map([
-    ["GoReview AI", "Checks Go and Python code for maintainability issues and offers optional AI explanations."],
-    ["Diamond", "A study workspace that connects Obsidian and Neovim with browser-based practice exercises."],
-    ["Distributed Order System", "Tracks orders across services using events and separate models for reading and writing data."]
-  ]);
-  for (const p of data.projects) {
-    if (!selected.has(p.title)) continue;
-    const article = el("article","project reveal");
-    article.style.setProperty("--accent",colors[p.color]);
-    const info = el("div","project-info");
-    const links = el("div","project-links");
-    const btn = el("button","","Case study ↗");
-    btn.type = "button";
-    btn.addEventListener("click", () => openCase(p,btn));
-    append(links,btn,link("GitHub ↗","https://github.com/YosaZiege/"+p.repo));
-    append(info,el("span","kicker",p.tags[0]),el("h3","",p.title),el("p","",selected.get(p.title)),links);
-    article.append(info);
-    container.append(article);
-  }
-}
+function renderProjects(filter="all"){const container=$("#projects");container.replaceChildren();data.projects.filter(p=>filter==="all"||p.category===filter).forEach(p=>{const article=el("article","project reveal");article.style.setProperty("--accent",colors[p.color]);const art=el("div","project-visual");append(art,el("span","project-num","// "+p.num),el("span","project-symbol","[ SYSTEM MAP ]"),flow(p));const info=el("div","project-info");append(info,el("span","kicker",p.status.toUpperCase()),el("h3","",p.title),el("p","headline",p.headline),el("p","",p.description),tags(p.tags));const links=el("div","project-links");const btn=el("button","","Read case study ↗");btn.type="button";btn.addEventListener("click",()=>openCase(p,btn));append(links,btn,link("GitHub ↗","https://github.com/YosaZiege/"+p.repo));info.append(links);append(article,art,info);container.append(article)});watchReveals()}
+$("#project-filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;$$("#project-filters button").forEach(n=>n.setAttribute("aria-pressed",String(n===b)));renderProjects(b.dataset.filter)});
+function renderExperience(){const t=$("#timeline");data.roles.forEach(([company,role,desc],i)=>{const node=el("article","timeline-item reveal");append(node,el("span","kicker",i===0?"CURRENT ROLE":"EXPERIENCE"),el("h3","",company),el("p","role-title",role),el("p","",desc));t.append(node)})}
 const nav=$("#nav-links"),menu=$("#menu");function closeMenu(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});nav.addEventListener("click",e=>{if(e.target.closest("a"))closeMenu()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 $("#copy-email").addEventListener("click",async()=>{const status=$("#copy-status");try{await navigator.clipboard.writeText("rahioui.youssef04@gmail.com");status.textContent="Email copied."}catch{status.textContent="Email: rahioui.youssef04@gmail.com"}});
 function scrollUpdate(){const total=document.documentElement.scrollHeight-innerHeight;$(".scroll-progress").style.transform="scaleX("+(total>0?scrollY/total:0)+")";let current="";for(const section of $$("main section[id]"))if(section.getBoundingClientRect().top<innerHeight*.35)current=section.id;$$("nav a").forEach(a=>{const active=a.hash==="#"+current;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}
@@ -54,5 +35,5 @@ function draw(now){canvasFrame=0;if(!ctx||reduced()||document.hidden)return;cons
 function startCanvas(){if(!ctx||reduced()||canvasFrame||document.hidden)return;sizeCanvas();last=performance.now();canvasFrame=requestAnimationFrame(draw)}
 function stopCanvas(){if(canvasFrame)cancelAnimationFrame(canvasFrame);canvasFrame=0;ctx?.clearRect(0,0,w,h)}
 addEventListener("resize",()=>{if(!reduced())sizeCanvas()});document.addEventListener("visibilitychange",()=>document.hidden?stopCanvas():startCanvas());
-document.querySelectorAll(".tags > span").forEach(n=>{const img=window.techImage?.(n.textContent.trim());if(img)n.prepend(img)});renderProjects();document.documentElement.classList.add("js");watchReveals();updateMotion();scrollUpdate();
+document.querySelectorAll(".tags > span").forEach(n=>{const img=window.techImage?.(n.textContent.trim());if(img)n.prepend(img)});renderProjects();renderExperience();document.documentElement.classList.add("js");watchReveals();updateMotion();scrollUpdate();
 })();

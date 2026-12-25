@@ -1,8 +1,3 @@
-document.querySelectorAll('[data-tech-logo]').forEach(slot => {
-  const icon = window.techImage?.(slot.dataset.techLogo);
-  if (icon) slot.append(icon);
-});
-
 const recordings = document.querySelectorAll('main video');
 recordings.forEach(video => {
   const update = () => {
