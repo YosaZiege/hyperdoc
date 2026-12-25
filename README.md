@@ -4,7 +4,7 @@
 
 Open `index.html` in a browser and select **Open hyperdoc**. The application pairs [Scalian’s PFE posting](https://jobs.smartrecruiters.com/scalian/744000165961229) with a [résumé](Youssef-Rahioui-Resume.pdf) and [cover letter](Youssef-Rahioui-Cover-Letter.pdf).
 
-The home page shows the animated portrait until the tour loads. The portfolio includes six filterable case studies, Blind Cowboy, MedinaMap, an interactive technology map, cloud and security labs, education, professional experience and freelance work. The résumé and pitch have separate players in Videos. The original technical notes remain below.
+The home page shows the animated portrait until the tour loads. The portfolio includes six filterable case studies, Blind Cowboy, MedinaMap, an interactive technology map, cloud and security labs, and freelance work. The video résumé has a dedicated player. The original technical notes remain below.
 
 Place the following recordings alongside `index.html` as H.264/AAC MP4 files.
 
@@ -12,7 +12,6 @@ Place the following recordings alongside `index.html` as H.264/AAC MP4 files.
 | --- | --- | --- |
 | tour.mp4 | Homepage tour | Up to 1 minute |
 | resume.mp4 | Video résumé | Up to 1 minute |
-| pitch.mp4 | Project pitch | 1.5 to 3 minutes |
 
 Run locally with `python3 -m http.server 8000` and open [localhost:8000](http://localhost:8000).
 
