@@ -2,32 +2,19 @@
 
 ## Career hyperdoc
 
-Open `index.html` in a browser and select **Open hyperdoc**. The application pairs [Scalian’s PFE posting](https://jobs.smartrecruiters.com/scalian/744000165961229) with a [résumé](Youssef-Rahioui-Resume.pdf) and [cover letter](Youssef-Rahioui-Cover-Letter.pdf). The interactive example at `#review` illustrates the boundary in GoReview AI’s complexity tests.
+Open `index.html` in a browser and select **Open hyperdoc**. The application pairs [Scalian’s PFE posting](https://jobs.smartrecruiters.com/scalian/744000165961229) with a [résumé](Youssef-Rahioui-Resume.pdf) and [cover letter](Youssef-Rahioui-Cover-Letter.pdf).
 
-The homepage player looks beside `index.html` for three H.264/AAC files. It defaults to `tour.mp4` (up to one minute). The other buttons select `resume.mp4` (up to one minute) and `pitch.mp4` (90 seconds to three minutes). A title card is displayed for each missing recording.
+The home page shows the animated portrait until the tour loads. The portfolio highlights GoReview AI, Diamond and the Distributed Order System. The résumé and pitch have separate players in Videos. The original technical notes remain below.
 
-## Portfolio website
+Place the following recordings alongside `index.html` as H.264/AAC MP4 files.
 
-The repository now includes a complete static Dracula-themed website. It contains a responsive animated landing page, six interactive engineering case studies, technology and experience sections, and a searchable atlas of 104 public repository entries.
+| File | Recording | Duration |
+| --- | --- | --- |
+| tour.mp4 | Homepage tour | Up to 1 minute |
+| resume.mp4 | Video résumé | Up to 1 minute |
+| pitch.mp4 | Project pitch | 1.5 to 3 minutes |
 
-**Run locally:** from the repository root, run `python3 -m http.server 8000` and open `http://localhost:8000`. No installation or build step is required.
-
-**Deploy with GitHub Pages:** open [Settings → Pages](https://github.com/YosaZiege/hyperdoc/settings/pages), select **Deploy from a branch**, choose **main** and **/ (root)**, and save. The expected site URL once published is `https://yosaziege.github.io/hyperdoc/`. Publication requires enabling Pages in repository settings.
-
-Website source: `index.html`, `assets/style.css`, `assets/app.js`, `assets/data.js`. The site uses a local snapshot rather than requesting GitHub API data from visitors. Update the snapshot when the portfolio changes. Animations respect the operating system's reduced-motion preference, and an additional motion toggle is provided.
-
-### Engineering ecosystem
-
-The technology section now includes an interactive eight-domain network map, a technology role explorer, a scrolling technology strip, animated cloud and security lab diagrams, and a conceptual delivery pipeline simulation. The expanded domains include Cloud & infrastructure and Security engineering, with links to documented AWS/Wazuh, Keycloak/OAuth/OIDC and Oracle Cloud coursework. Platform familiarity is distinguished from documented lab work; no certification, live security scan or production deployment is implied.
-
-Additional frontend modules: `assets/tech.js` and `assets/tech.css`. No third-party runtime dependency is required.
-
-### Freelance showcase
-
-A dedicated freelance section links to the [public Upwork profile](https://www.upwork.com/freelancers/~01c9fdb651e1e79172) and displays historical profile metrics with a snapshot qualification. Individual client project entries should be added only when the published portfolio or work-history details are available and cleared for public sharing.
-
-The original hyperdoc follows below.
-
+Run locally with `python3 -m http.server 8000` and open [localhost:8000](http://localhost:8000).
 
 > Full-stack developer · Backend engineering · Developer tooling  
 > Final-year software engineering student, ENSET Mohammedia · Class of 2027  
