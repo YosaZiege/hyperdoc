@@ -1,5 +1,11 @@
 # Portfolio — Youssef Rahioui
 
+## Career hyperdoc
+
+Open `index.html` in a browser and select **Open hyperdoc**. The application pairs [Scalian’s PFE posting](https://jobs.smartrecruiters.com/scalian/744000165961229) with a [résumé](Youssef-Rahioui-Resume.pdf) and [cover letter](Youssef-Rahioui-Cover-Letter.pdf). The interactive example at `#review` illustrates the boundary in GoReview AI’s complexity tests.
+
+The homepage player looks beside `index.html` for three H.264/AAC files. It defaults to `tour.mp4` (up to one minute). The other buttons select `resume.mp4` (up to one minute) and `pitch.mp4` (90 seconds to three minutes). A title card is displayed for each missing recording.
+
 ## Portfolio website
 
 The repository now includes a complete static Dracula-themed website. It contains a responsive animated landing page, six interactive engineering case studies, technology and experience sections, and a searchable atlas of 104 public repository entries.
